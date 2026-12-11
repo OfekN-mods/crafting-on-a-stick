@@ -7,10 +7,10 @@ import com.ofekn.crafting_on_a_stick.integration.CoasIntegrations;
 import com.ofekn.crafting_on_a_stick.network.SBOpen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -168,12 +168,12 @@ public class CoasWheelScreen extends Screen {
 		selectionItem = newSelection < options.size() ? options.get(newSelection) : ItemStack.EMPTY;
 	}
 
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		Matrix3x2fStack pos = graphics.pose();
 
-		float t = Math.min(1.0f, getAnimationT(partialTick));
+		float t = Math.min(1.0f, getAnimationT(graphics.partialTicks()));
 
 		List<ItemStack> options = getOptions(player);
 
@@ -197,7 +197,7 @@ public class CoasWheelScreen extends Screen {
 		for (int i = 0; i < numOptions; i++) {
 			WheelPolygon polygon = layout[i];
 			int baseColor = selectionIndex == i ? 0xFFFFFFFF : 0x80FFFFFF;
-			polygon.fill(graphics, RenderPipelines.GUI, 0, applyAlpha(baseColor, t));
+			polygon.fill(graphics, GuiPipeline.DEFAULT, 0, applyAlpha(baseColor, t));
 
 			float x = polygon.center().x;
 			float y = polygon.center().y;
@@ -208,7 +208,7 @@ public class CoasWheelScreen extends Screen {
 
 			if (selectionIndex == i) {
 				int overlayColor = applyAlpha(0x7FFFFFFF, t);
-				polygon.fill(graphics, RenderPipelines.GUI, 10, overlayColor);
+				polygon.fill(graphics, GuiPipeline.DEFAULT, 10, overlayColor);
 			}
 		}
 		pos.popMatrix();
@@ -217,8 +217,8 @@ public class CoasWheelScreen extends Screen {
 					this.font,
 					getTooltipFromItem(minecraft, selectionItem),
 					selectionItem.getTooltipImage(),
-					mouseX,
-					mouseY,
+					graphics.mouseX(),
+					graphics.mouseY(),
 					selectionItem.get(DataComponents.TOOLTIP_STYLE)
 			);
 		}
@@ -227,8 +227,8 @@ public class CoasWheelScreen extends Screen {
 	}
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		float t = getAnimationT(partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+		float t = getAnimationT(graphics.partialTicks());
 		graphics.fill(0, 0, width, height, applyAlpha(0x40000000, t));
 		this.minecraft.gui.hud.extractDeferredSubtitles();
 	}

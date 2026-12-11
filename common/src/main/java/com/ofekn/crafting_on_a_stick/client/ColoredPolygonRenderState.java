@@ -1,7 +1,7 @@
 package com.ofekn.crafting_on_a_stick.client;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -10,7 +10,7 @@ import org.joml.Vector2f;
 import org.jspecify.annotations.Nullable;
 
 public record ColoredPolygonRenderState(
-			RenderPipeline pipeline,
+			GuiPipeline pipeline,
 			TextureSetup textureSetup,
 			Matrix3x2fc pose,
 			Vector2f[] points,
@@ -20,7 +20,7 @@ public record ColoredPolygonRenderState(
 	) implements GuiElementRenderState {
 
 	public ColoredPolygonRenderState(
-			RenderPipeline pipeline,
+			GuiPipeline pipeline,
 			TextureSetup textureSetup,
 			Matrix3x2fc pose,
 			Vector2f[] points,

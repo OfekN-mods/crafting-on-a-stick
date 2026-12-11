@@ -1,9 +1,9 @@
 package com.ofekn.crafting_on_a_stick.mixin;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.ofekn.crafting_on_a_stick.client.ColoredPolygonRenderState;
 import com.ofekn.crafting_on_a_stick.client.IGuiGraphicsExtender;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import org.joml.Matrix3x2f;
@@ -19,7 +19,7 @@ public class GuiGraphicsMixin implements IGuiGraphicsExtender {
     private GuiRenderState guiRenderState;
 
 	@Override
-	public void coas$renderColoredPolygon(RenderPipeline pipeline, Vector2f[] points, int color) {
+	public void coas$renderColoredPolygon(GuiPipeline pipeline, Vector2f[] points, int color) {
 		guiRenderState.addGuiElement(new ColoredPolygonRenderState(
 				pipeline,
 				TextureSetup.noTexture(),
